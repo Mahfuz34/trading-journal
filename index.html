@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trading Journal (Spot + Perps)</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1>Trading Journal</h1>
+      <p>Track spot and perpetual trades separately, review performance, and annotate your decisions.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Binance (Read-only) Configuration</h2>
+        <div class="grid two">
+          <label>API Key
+            <input id="apiKey" type="text" placeholder="Read-only API key" />
+          </label>
+          <label>API Secret
+            <input id="apiSecret" type="password" placeholder="Read-only API secret" />
+          </label>
+        </div>
+        <p class="muted">Stored locally in your browser only for this MVP. Never grant trading permissions.</p>
+        <button id="saveApi">Save API Credentials</button>
+      </section>
+
+      <section class="card">
+        <h2>Add Fill (supports partial closes)</h2>
+        <div class="grid three">
+          <label>Market Type
+            <select id="marketType">
+              <option value="perp">Perpetual</option>
+              <option value="spot">Spot</option>
+            </select>
+          </label>
+          <label>Symbol
+            <input id="symbol" type="text" value="BTCUSDT" />
+          </label>
+          <label>Side
+            <select id="side">
+              <option value="buy">Buy / Long entry</option>
+              <option value="sell">Sell / Short entry or Long exit</option>
+            </select>
+          </label>
+          <label>Quantity
+            <input id="qty" type="number" step="0.0001" value="1" />
+          </label>
+          <label>Price
+            <input id="price" type="number" step="0.01" value="90000" />
+          </label>
+          <label>Timestamp
+            <input id="timestamp" type="datetime-local" />
+          </label>
+        </div>
+        <button id="addFill">Add Fill</button>
+      </section>
+
+      <section class="card">
+        <h2>Weekly / Date Review</h2>
+        <div class="grid three">
+          <label>Start date
+            <input id="startDate" type="date" />
+          </label>
+          <label>End date
+            <input id="endDate" type="date" />
+          </label>
+          <label>Market Filter
+            <select id="filterMarket">
+              <option value="all">All</option>
+              <option value="spot">Spot</option>
+              <option value="perp">Perpetual</option>
+            </select>
+          </label>
+        </div>
+        <button id="applyFilters">Apply Filters</button>
+      </section>
+
+      <section class="card">
+        <h2>Daily Performance</h2>
+        <canvas id="dailyPnlChart" height="120"></canvas>
+        <canvas id="equityChart" height="120"></canvas>
+      </section>
+
+      <section class="card">
+        <h2>Evaluation</h2>
+        <div id="evaluation" class="metrics"></div>
+      </section>
+
+      <section class="card">
+        <h2>Trades (closed positions)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Market</th><th>Symbol</th><th>Direction</th><th>Entry</th><th>Exit(s)</th><th>Qty</th><th>PnL</th><th>Hold (h)</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tradesTable"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Trade Review Notes</h2>
+        <div id="selectedTrade"></div>
+        <label>TradingView Link
+          <input id="tvLink" type="url" placeholder="https://www.tradingview.com/..." />
+        </label>
+        <label>Screenshot URL
+          <input id="shotLink" type="url" placeholder="https://...image.png" />
+        </label>
+        <label>Reasoning (entry/exit)
+          <textarea id="reason" rows="5" placeholder="Why did you enter and close?"></textarea>
+        </label>
+        <button id="saveNote">Save Note</button>
+        <div id="notePreview"></div>
+      </section>
+
+      <section class="card">
+        <h2>Execution Timeline</h2>
+        <canvas id="timelineChart" height="140"></canvas>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
